@@ -7,12 +7,12 @@
 body {
   width: 100%;
   min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Georgia', serif;
+  background: #0f172a;
 }
 
 .container {
-  padding: 16px;
+  padding: 20px 16px;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -20,48 +20,56 @@ body {
 
 /* Header */
 .header {
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
 }
 
 h1 {
-  font-size: 20px;
-  font-weight: 600;
-  color: white;
+  font-size: 22px;
+  font-weight: 500;
+  color: #fbbf24;
   margin-bottom: 8px;
+  letter-spacing: -0.3px;
 }
 
 .stats {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
+  color: #94a3b8;
 }
 
 #tabCount {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 4px 8px;
+  background: #1e293b;
+  padding: 4px 10px;
   border-radius: 20px;
+  font-weight: 500;
+  color: #fbbf24;
 }
 
 /* Search area */
 .search-area {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 #searchInput {
   width: 100%;
   padding: 12px 16px;
-  border: none;
+  border: 1px solid #334155;
   border-radius: 12px;
   font-size: 14px;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1e293b;
   transition: all 0.2s ease;
+  color: #f1f5f9;
 }
 
 #searchInput:focus {
   outline: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+}
+
+#searchInput::placeholder {
+  color: #64748b;
 }
 
 /* Tabs list */
@@ -70,49 +78,63 @@ h1 {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Custom scrollbar */
 .tabs-list::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .tabs-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
+  background: #1e293b;
   border-radius: 10px;
 }
 
 .tabs-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: #fbbf24;
   border-radius: 10px;
 }
 
-.tabs-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+/* Tab row layout */
+.tab-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /* Tab item */
 .tab-item {
-  background: white;
+  background: #1e293b;
   border-radius: 12px;
-  padding: 12px;
+  padding: 12px 14px;
   transition: all 0.2s ease;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #334155;
 }
 
 .tab-item:hover {
   transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #fbbf24;
+  background: #334155;
 }
 
-/* Tab favicon */
+/* Favicon */
 .tab-favicon {
-  width: 16px;
-  height: 16px;
-  margin-right: 12px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  border-radius: 3px;
+}
+
+/* Favicon placeholder - matches the theme */
+.tab-favicon-placeholder {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: #fbbf24;
+  border-radius: 50%;
+  opacity: 0.6;
 }
 
 /* Tab info */
@@ -123,8 +145,8 @@ h1 {
 
 .tab-title {
   font-size: 14px;
-  font-weight: 600;
-  color: #333;
+  font-weight: 500;
+  color: #f1f5f9;
   margin-bottom: 4px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -133,7 +155,7 @@ h1 {
 
 .tab-url {
   font-size: 11px;
-  color: #888;
+  color: #94a3b8;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -141,45 +163,38 @@ h1 {
 
 /* Close button */
 .close-tab-btn {
-  background: #ff4444;
-  color: white;
+  background: none;
+  color: #64748b;
   border: none;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
   flex-shrink: 0;
-  margin-left: 8px;
 }
 
 .close-tab-btn:hover {
-  background: #cc0000;
-  transform: scale(1.05);
-}
-
-/* Active tab highlight */
-.tab-item.active {
-  background: #e8f0fe;
-  border-left: 4px solid #4CAF50;
+  background: #fbbf24;
+  color: #0f172a;
 }
 
 /* Loading and empty states */
 .loading, .empty-message {
   text-align: center;
-  color: white;
+  color: #64748b;
   padding: 40px 20px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* Search result highlight */
+/* Search highlight */
 mark {
-  background: #FFEB3B;
+  background: #fbbf24;
   padding: 0 2px;
   border-radius: 3px;
-  color: #333;
+  color: #0f172a;
 }
