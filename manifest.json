@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Manager",
+  "version": "1.0.0",
+  "description": "Search, organize, and manage all your open tabs from a side panel",
+  
+  "permissions": ["tabs", "sidePanel"],
+  
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "action": {
+    "default_title": "Open Tab Manager",
+    "default_icon": {
+      "16": "icons/tab.png",
+      "48": "icons/browser_tab.png",
+      "128": "icons/tab.png"
+    }
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
