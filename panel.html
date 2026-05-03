@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Manager</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📑 Tab Manager</h1>
+      <div class="stats" id="stats">
+        <span id="tabCount">0 tabs</span>
+      </div>
+    </div>
+    
+    <div class="search-area">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="🔍 Search by title or URL..."
+        autocomplete="off"
+      >
+    </div>
+    
+    <div class="tabs-list" id="tabsList">
+      <div class="loading">Loading tabs...</div>
+    </div>
+  </div>
+  
+  <script src="panel.js"></script>
+</body>
+</html>
